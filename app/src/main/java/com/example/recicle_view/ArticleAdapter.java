@@ -6,6 +6,7 @@ import android.view.LayoutInflater;
 import android.view.MotionEvent;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -29,8 +30,9 @@ public class ArticleAdapter extends RecyclerView.Adapter<ArticleAdapter.ViewHold
     //usamos como base el viewHolder y lo personalizamos con los datos segun la posicion
     @Override
     public void onBindViewHolder(ViewHolder holder, @SuppressLint("RecyclerView") int position) {
-        String name = userModelList.get(position).toString();
-        holder.name1.setText(name);
+        UserModel user= userModelList.get(position);
+        holder.name1.setText(user.toString());
+        holder.UserImage.setImageResource(user.getPhotoId());
         holder.itemView.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
@@ -51,9 +53,12 @@ public class ArticleAdapter extends RecyclerView.Adapter<ArticleAdapter.ViewHold
     //esto es lo que vamos a ir reciclando
     public static class ViewHolder extends RecyclerView.ViewHolder {
         private TextView name1;
+        private ImageView UserImage;
+
         public ViewHolder(View v) {
             super(v);
             name1 = (TextView) v.findViewById(R.id.article_title);
+            UserImage= (ImageView) v.findViewById(R.id.imageView2);
 
 
         }

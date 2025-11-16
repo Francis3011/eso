@@ -1,10 +1,18 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:orientation="vertical"
+    android:orientation="horizontal"
     android:padding="8dp">
+
+    <ImageView
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:id="@+id/imageView2"
+        tools:srcCompat="@tools:sample/avatars">
+
+    </ImageView>
 
     <TextView
         android:id="@+id/article_title"
@@ -12,7 +20,9 @@
         android:layout_height="wrap_content"
         android:textSize="18sp"
         android:textStyle="bold"
-        tools:text="Nombre Apellido" />
+        tools:text="Nombre Apellido"
+        android:layout_marginLeft="40dp"
+        />
 
     <View
         android:layout_width="match_parent"
